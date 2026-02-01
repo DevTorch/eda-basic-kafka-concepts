@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: kafka-exporter
+    static_configs:
+      - targets: ['kafka-exporter:9308']
+
+  - job_name: eda-app-docker
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['app:8080']
+
+  # If you run the app from IDEA on the host:
+  # - Windows/macOS: host.docker.internal is available
+  # - Linux: add extra_hosts: ["host.docker.internal:host-gateway"] to prometheus & grafana
+  - job_name: eda-app-idea
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['host.docker.internal:8080']
